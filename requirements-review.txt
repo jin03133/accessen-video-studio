@@ -1,0 +1,3 @@
+# Optional local scene detection. Python 3.12 recommended.
+scenedetect==0.7.4
+opencv-python==5.1.0.95

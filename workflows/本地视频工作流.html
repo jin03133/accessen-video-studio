@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地视频工作流 · Accessen Video Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#122d36;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main,header div{width:90%;max-width:930px;margin:auto}header{background:#102e36;color:#f6faf7;padding:44px 0 36px}small{font:600 13px/1.7 Menlo,monospace;letter-spacing:2px;color:#9ee4d3}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,47px);margin:10px 0 6px;line-height:1.35}header p{color:#d4e8e3}main{padding:30px 0 56px}h2{font-size:23px;margin-bottom:12px}section{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:23px 0;border-top:1px solid #c3d1ce}i{font:500 23px Menlo,monospace;color:#007864;padding-top:2px}p{color:#38525a}b{color:#03574b}h3{margin-bottom:5px;font-size:19px}aside{padding:20px 25px;background:#dcece6;margin:20px 0 28px;border-radius:10px}code{font:14px Menlo,monospace;overflow-wrap:anywhere}details{padding:15px 0;border-top:1px solid #c3d1ce}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}article{border-left:3px solid #137f70;padding:0 19px;margin:12px 0}.path{margin-top:20px;font-size:14px;overflow-wrap:anywhere;color:#50656a}@media(max-width:620px){section{grid-template-columns:34px 1fr;gap:7px}header{padding:30px 0}aside{padding:15px}main{padding-top:22px}}
+</style>
+<header><div><small>ACCESSEN　/　VIDEO STUDIO</small><h1>从原片到镜头表</h1><p>本地选段、字幕校对与交接　·　Mac 操作指南</p></div></header>
+<main>
+<h2>按 README 安装审片扩展后，从菜单 1 开始</h2>
+<p>在访达中双击 <b>启动视频工作流.command</b>，进入终端菜单。每选一个编号按一次回车。输入路径时可将文件或文件夹从访达拖进窗口。</p>
+<aside><b>准备好一小批同项目、同期次的获准原片。</b><p>只选择本次能使用的文件夹，工具会读取其子目录。整盘或混有其他客户的文件夹请勿选入。原片保留在原处，缩略图和字幕留在本机。</p></aside>
+<section><i>01</i><div><h3>建立或续用项目</h3><p>菜单 <b>1</b> 填项目编号、期次、片型、受众、目标秒数和画幅，例如 AX-001、30 秒、竖屏。菜单 <b>2</b> 对已有项目另做一批审片。默认成片静音。采访或讲解可单独选中文转写。核对路径再输入 y。</p></div></section>
+<section><i>02</i><div><h3>选镜头，调整时长</h3><p>在自动打开的审片页对照原片，勾选保留段、改起止秒，填动作说明。到页面下方调整顺序。时长符合要求时，点「保存选段 JSON」。浏览器通常保存到下载文件夹，也可以另存到本项目的分镜目录。</p><p>同一工程注意真实施工顺序。中点缩略图只帮助定位，不能证明动作完整。长镜头内有多个动作时，建议用下方的 LosslessCut 路线。</p></div></section>
+<section><i>03</i><div><h3>生成可校对的镜头表</h3><p>菜单 <b>3</b> 拖入 JSON，输入本项目编号。若已校对原片字幕，选 y，输入对应的 M0001 等编号，拖入校订 SRT。工具会对齐成片时间，打开新的草稿文件夹。</p><p>查看 <code>复核.txt</code>、<code>shotlist.csv</code> 和 <code>字幕草稿.srt</code>。重点复听跨剪点语句、公司名和专业术语。<code>edl.json</code> 保存原片区间和文件指纹。</p></div></section>
+<section><i>04</i><div><h3>交给 Codex 剪辑</h3><p>菜单 <b>7</b> 拖入已核对的 <code>draft_…</code> 文件夹，输入「填入」。只会写入初始空表。已有镜头表的项目请先让 Codex 比较差异，保留原版。回到 Studio 项目，替换下面的编号即可。</p>
+<article>继续 AX-001。按项目说明补齐 brief，检查镜头表、现场顺序、字幕和素材来源，列出要我确认的内容。先停在方案审核，不渲染、不上传。</article>
+<p>确认方案后出小样，确认小样后做初剪。完成技术与独立人工审核，由你确认定稿再打本地包。全程不自动发布。</p></div></section>
+<details open><summary>想在 LosslessCut 中逐帧选段</summary><p>先将 LosslessCut 项目自动保存、导出位置设到可写的分镜目录，或关闭自动保存。把原片盘按只读方式使用。打开对应原片并导入该素材的 <code>LosslessCut.csv</code>，用秒制，核对起止位置，另存只含保留段的 CSV。菜单 <b>4</b> 输入项目、审片批次和原片编号，再拖入 CSV。可顺次追加多份。</p></details>
+<details><summary>找文件、重跑与排错</summary><p>菜单 <b>6</b> 检查工具。菜单 <b>5</b> 重开本指南。菜单 <b>0</b> 退出。项目文件在 <code>projects/项目编号/02_分镜与样片/</code>。<code>review_…</code> 是一批审片材料，<code>draft_…</code> 是选段草稿。可多次生成，不复用其他批次的编号。时长不符请回审片页修改，未指定真实目录时不会自行搜索素材。</p></details>
+<details><summary>使用 10 秒动效模板</summary><p>模板在 <code>workflows/motion-kit</code>，包括片头、参数卡和片尾。告诉 Codex 要替换的开场文字、参数名、已核定的值和结束语。先在项目分镜目录制作副本，按 motion.md 准备 GSAP 和 HyperFrames 后预览。示意动画不作真实设备或交付证明。</p></details>
+<p class="path">技术说明　<code>workflows/local-video.md</code></p></main></html>
